@@ -15,7 +15,7 @@ Out of scope: performance, security and visual/layout testing, and browsers othe
 
 ## Test Cases
 
-| ID | Area | Scenario | Expected result | Status |
+| ID | Area | Scenario | Expected result | Manual result |
 |---|---|---|---|---|
 | TC01 | Account | Register a new user, then delete the account | "Logged in as <name>", then "Account Deleted!" | ✅ Pass |
 | TC02 | Account | Log in with valid credentials | "Logged in as <name>" | ✅ Pass |
@@ -28,7 +28,15 @@ Out of scope: performance, security and visual/layout testing, and browsers othe
 | TC09 | Checkout | Pay with a valid card | "Order Placed!" | ✅ Pass |
 | TC10 | Checkout | Pay with a 12-digit card number | Order is rejected | ❌ Fail: [BUG-001](BUG-001-invalid-card-accepted.md) |
 
-**Result: 9 of 10 passed (90%).** TC10 is marked `test.fail()` in the code, so CI stays green while the known bug exists, and alerts us when the site fixes it.
+**Manual result: 9 of 10 passed (90%).** TC10 is marked `test.fail()` in the code, so the suite stays green while the known bug exists, and alerts us when the site fixes it.
+
+## Where the Automated Suite Runs
+
+The demo store is protected by Cloudflare, which challenges traffic from cloud servers such as GitHub-hosted runners. Because of this:
+
+- **Locally** (`npm test`): runs the full suite against the live site.
+- **CI on every push:** checks that all 10 tests compile and load (`playwright test --list`).
+- **CI on demand:** *Actions → CI → Run workflow → live* tries the full run and uploads the report.
 
 ## Entry and Exit Criteria
 
