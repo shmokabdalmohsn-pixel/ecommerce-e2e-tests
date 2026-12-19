@@ -8,7 +8,7 @@ An automated regression suite for the main customer journey of a public demo e-c
 
 - Node.js 20, Playwright Test 1.49, Chromium (desktop)
 - Target: `https://automationexercise.com` (set as `baseURL` in `playwright.config.js`)
-- CI: GitHub Actions on push, pull request, weekly schedule and manual trigger
+- CI: GitHub Actions validates the suite on every push. The live run happens locally or by manual trigger, because the site's Cloudflare protection blocks GitHub-hosted runners.
 
 ## Structure
 

@@ -1,6 +1,6 @@
 # 🛒 E-Commerce End-to-End Tests
 
-![Playwright Tests](https://github.com/shmokabdalmohsn-pixel/ecommerce-e2e-tests/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/shmokabdalmohsn-pixel/ecommerce-e2e-tests/actions/workflows/ci.yml/badge.svg)
 ![Playwright](https://img.shields.io/badge/Playwright-1.49-2EAD33?logo=playwright&logoColor=white)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
@@ -10,7 +10,9 @@ I first designed these 10 test cases and ran them **manually in TestRail** for m
 
 ## ✅ What Is Tested
 
-| ID | Scenario | Result |
+Results below are from the manual test cycle in TestRail.
+
+| ID | Scenario | Manual result |
 |---|---|---|
 | TC01 | Register a new user and delete the account | ✅ |
 | TC02 | Log in with valid credentials | ✅ |
@@ -28,7 +30,7 @@ Full test plan: [docs/TEST-PLAN.md](docs/TEST-PLAN.md)
 ## 🐞 Bug Found
 
 **BUG-001: Checkout accepts an invalid 12-digit card number and places the order.**
-TC10 is marked with `test.fail()`: it documents the correct behaviour, keeps CI green while the bug exists, and will alert us when the site is fixed. See the [full bug report](docs/BUG-001-invalid-card-accepted.md) with steps to reproduce.
+TC10 is marked with `test.fail()`: it documents the correct behaviour, keeps the suite green while the bug exists, and will alert us when the site is fixed. See the [full bug report](docs/BUG-001-invalid-card-accepted.md) with steps to reproduce.
 
 ## 🚀 Quick Start
 
@@ -55,7 +57,7 @@ docs/        Test plan and bug report
 - **Independent tests:** each test creates a unique user and deletes it afterwards.
 - **Stable selectors:** `data-qa` attributes instead of fragile CSS paths.
 - **Ad blocking** with `page.route()` to remove a common source of flaky failures.
-- **CI:** GitHub Actions runs the suite on every push and keeps the HTML report, screenshots, videos and traces of failures as artifacts.
+- **CI:** GitHub Actions checks on every push that all 10 tests compile and load. The demo store is behind Cloudflare, which blocks GitHub's servers, so the live run happens locally with `npm test`. It can also be started by hand from the Actions tab (`live` option), which keeps the HTML report, screenshots, videos and traces of failures.
 
 ## 🛠️ Tech Stack
 
